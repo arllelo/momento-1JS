@@ -76,3 +76,52 @@ function mostrarHerramientas() {
     document.getElementById("resultado").innerHTML = resultado;
 }
 
+function prestarHerramienta() {
+    const numero = pedirNumeroEntero(obtenerTextoMenu());
+    if (numero === null) return;
+
+    if (numero >= 1 && numero <= herramientas.length) {
+        const h = herramientas[numero - 1];
+
+        if (disponibles(h.cantidad, h.prestadas) > 0) {
+            const dias = pedirNumeroEntero("¿Cuántos días?");
+            if (dias === null) return;
+
+            if (dias > 0) {
+                h.prestadas++;
+                document.getElementById("resultado").innerText =
+                    `Préstamo realizado (${h.nombre}, ${dias} día(s)). Total: $${calcularCosto(h.precio, dias)}`;
+            } else {
+                alert("Días inválidos");
+            }
+        } else {
+            alert("No hay herramientas disponibles");
+        }
+    } else {
+        alert("Opción incorrecta");
+    }
+}
+
+function devolverHerramienta() {
+    const numero = pedirNumeroEntero(obtenerTextoMenu());
+    if (numero === null) return;
+
+    if (numero >= 1 && numero <= herramientas.length) {
+        const h = herramientas[numero - 1];
+
+        if (h.prestadas > 0) {
+            h.prestadas--;
+            alert("Herramienta devuelta correctamente");
+        } else {
+            alert("Esta herramienta no tiene préstamos activos");
+        }
+    } else {
+        alert("Opción incorrecta");
+    }
+}
+
+function salir() {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("resultado").innerText = "";
+    document.getElementById("mensaje").innerText = "Sesión finalizada";
+}
