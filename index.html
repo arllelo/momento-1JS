@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Préstamo de Herramientas</title>
+</head>
+<body>
+
+    <h1>Préstamo de Herramientas</h1>
+
+    <h3>Inicio de sesión</h3>
+
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="clave" placeholder="Contraseña">
+
+    <button onclick="validarAcceso()">Ingresar</button>
+
+    <p id="mensaje"></p>
+
+    <div id="menu" style="display:none;">
+
+        <h2>Menú principal</h2>
+
+        <button onclick="mostrarHerramientas()">Ver herramientas</button>
+        <button onclick="prestarHerramienta()">Prestar herramienta</button>
+        <button onclick="devolverHerramienta()">Devolver herramienta</button>
+        <button onclick="salir()">Salir</button>
+
+        <div id="resultado"></div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
