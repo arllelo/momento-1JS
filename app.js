@@ -1,5 +1,5 @@
-const USUARIO = "1";
-const CLAVE = "1";
+const USUARIO = "12345";
+const CLAVE = "54321";
 const MAX_INTENTOS = 5;
 
 let intentos = 0;
@@ -21,7 +21,7 @@ const calcularCosto = (precio, dias) => precio * dias;
 
 function obtenerTextoMenu() {
     return herramientas
-        .map((h, i) => `${i + 1}. ${h.nombre} ($${h.precio}/día)`)
+        .map((h, i) => ${i + 1}. ${h.nombre} ($${h.precio}/día))
         .join(" / ");
 }
 
@@ -52,6 +52,7 @@ function validarAcceso() {
         intentos = 0;
         mensajeEl.innerText = "Acceso permitido";
         menuEl.style.display = "block";
+        console.log("Acceso permitido Bienvenido Administador");
     } else {
         intentos++;
         const restantes = MAX_INTENTOS - intentos;
@@ -61,7 +62,8 @@ function validarAcceso() {
             mensajeEl.innerText = "Sistema bloqueado";
             menuEl.style.display = "none";
         } else {
-            mensajeEl.innerText = `Datos incorrectos. Intentos restantes: ${restantes}`;
+            mensajeEl.innerText = Datos incorrectos. Intentos restantes: ${restantes};
+            console.log(Intentos restantes: ${restantes});
         }
     }
 }
@@ -69,7 +71,7 @@ function validarAcceso() {
 function mostrarHerramientas() {
     const resultado = herramientas
         .map((h, i) =>
-            `${i + 1}. ${h.nombre} - Disponibles: ${disponibles(h.cantidad, h.prestadas)}`
+            ${i + 1}. ${h.nombre} - Disponibles: ${disponibles(h.cantidad, h.prestadas)}
         )
         .join("<br>");
 
@@ -90,7 +92,10 @@ function prestarHerramienta() {
             if (dias > 0) {
                 h.prestadas++;
                 document.getElementById("resultado").innerText =
-                    `Préstamo realizado (${h.nombre}, ${dias} día(s)). Total: $${calcularCosto(h.precio, dias)}`;
+                    Préstamo realizado (${h.nombre}, ${dias} día(s)). Total: $${calcularCosto(h.precio, dias)};
+                    console.log(`Préstamo realizado: ${h.nombre}, ${dias} día(s). Total: $${calcularCosto(h.precio, dias)
+                        
+                    }`);
             } else {
                 alert("Días inválidos");
             }
@@ -112,6 +117,7 @@ function devolverHerramienta() {
         if (h.prestadas > 0) {
             h.prestadas--;
             alert("Herramienta devuelta correctamente");
+            console.log(Herramienta devuelta: ${h.nombre});
         } else {
             alert("Esta herramienta no tiene préstamos activos");
         }
@@ -124,4 +130,5 @@ function salir() {
     document.getElementById("menu").style.display = "none";
     document.getElementById("resultado").innerText = "";
     document.getElementById("mensaje").innerText = "Sesión finalizada";
+    console.log("Sesión finalizada");
 }
